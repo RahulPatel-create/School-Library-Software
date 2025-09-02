@@ -1,0 +1,90 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+        <div class="logo" tabindex="0" aria-label="Library Management System Home">
+            <i class="fas fa-book" aria-hidden="true"></i> <span class="logo-text">LibraryMS</span>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNav(this)">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" role="menubar">
+            <c:choose>
+                <c:when test="${sessionScope.userRole == 'STAFF' || sessionScope.userRole == 'ADMIN'}">
+                    <li><a href="${pageContext.request.contextPath}/dashboard" class="${fn:contains(pageContext.request.requestURI,'/dashboard') ? 'active' : ''}"><i class="fas fa-home"></i> Dashboard</a></li>
+                </c:when>
+                <c:otherwise>
+                    <li><a href="${pageContext.request.contextPath}/" class="${fn:endsWith(pageContext.request.requestURI,'/') ? 'active' : ''}"><i class="fas fa-home"></i> Home</a></li>
+                </c:otherwise>
+            </c:choose>
+            <!-- Only students get the Find Book entry; staff/admin no longer see Browse -->
+            <c:if test="${sessionScope.userRole != 'STAFF' && sessionScope.userRole != 'ADMIN'}">
+                <li><a href="${pageContext.request.contextPath}/find-book" class="${fn:contains(pageContext.request.requestURI,'/find-book') ? 'active' : ''}"><i class="fas fa-search"></i> Find Book</a></li>
+            </c:if>
+            <c:if test="${sessionScope.userRole == 'STAFF' || sessionScope.userRole == 'ADMIN'}">
+                <li><a href="${pageContext.request.contextPath}/books" class="${fn:contains(pageContext.request.requestURI,'/books') ? 'active' : ''}"><i class="fas fa-layer-group"></i> Manage Books</a></li>
+                <li><a href="${pageContext.request.contextPath}/users" class="${fn:contains(pageContext.request.requestURI,'/users') ? 'active' : ''}"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="${pageContext.request.contextPath}/reports" class="${fn:contains(pageContext.request.requestURI,'/reports') ? 'active' : ''}"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            </c:if>
+            <li><a href="${pageContext.request.contextPath}/borrowed-books" class="${fn:contains(pageContext.request.requestURI,'/borrowed-books') ? 'active' : ''}"><i class="fas fa-exchange-alt"></i> Borrowed</a></li>
+        </ul>
+                <c:if test="${not empty sessionScope.userName}">
+                        <div class="user-info" aria-label="Current user">
+                                <div class="user-chip" tabindex="0">
+                                        <i class="fas fa-user" aria-hidden="true"></i>
+                                        <span class="uc-name">${sessionScope.userName}</span>
+                                        <span class="uc-role ${sessionScope.userRole}">${sessionScope.userRole}</span>
+                                </div>
+                                <button class="btn-theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                                        <i class="fas fa-moon"></i>
+                                </button>
+                                <a href="${pageContext.request.contextPath}/logout" class="logout-btn" role="menuitem">
+                                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                                </a>
+                        </div>
+                </c:if>
+    </div>
+</nav>
+<script>
+(function(){
+    const body = document.body;
+    // Mobile nav toggle accessibility
+    window.toggleNav = function(btn){
+        body.classList.toggle('nav-open');
+        const expanded = body.classList.contains('nav-open');
+        btn.setAttribute('aria-expanded', expanded);
+    }
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+        body.classList.remove('nav-open');
+        const btn=document.querySelector('.nav-toggle');
+        if(btn) btn.setAttribute('aria-expanded','false');
+    }));
+
+    // Navbar shrink on scroll
+    const nav=document.querySelector('.navbar');
+    const onScroll=()=>{ const y=window.scrollY||document.documentElement.scrollTop; if(y>10){nav.classList.add('shrink');} else {nav.classList.remove('shrink');} };
+    window.addEventListener('scroll', onScroll, {passive:true});
+
+    // Dark mode toggle with localStorage persistence
+    const THEME_KEY='libTheme';
+    const applyTheme=(t)=>{body.setAttribute('data-theme', t);};
+    const saved=localStorage.getItem(THEME_KEY);
+    if(saved){applyTheme(saved);} else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){applyTheme('dark');}
+    const themeBtn=document.getElementById('themeToggle');
+    if(themeBtn){
+        const syncIcon=()=>{themeBtn.innerHTML=body.getAttribute('data-theme')==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';};
+        syncIcon();
+        themeBtn.addEventListener('click',()=>{const cur=body.getAttribute('data-theme')==='dark'?'light':'dark';applyTheme(cur);localStorage.setItem(THEME_KEY,cur);syncIcon();});
+    }
+
+    // Performance adaptation
+    try {
+        const lowMem = navigator.deviceMemory && navigator.deviceMemory <= 2;
+        const saveData = navigator.connection && navigator.connection.saveData;
+        if(lowMem || saveData || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+            body.classList.add('perf-low');
+        }
+    } catch(e) { /* ignore */ }
+
+})();
+</script>

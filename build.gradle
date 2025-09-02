@@ -1,0 +1,55 @@
+plugins {
+	id 'java'
+	id 'eclipse'
+	id 'application'
+	id 'org.springframework.boot' version '2.5.3'
+	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // Flyway optional: comment out to disable migrations in production
+    // implementation 'org.flywaydb:flyway-core'
+
+    // JSP support
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
+    implementation 'javax.servlet:jstl'
+    
+    // Removed unused java-time-jsptags (no taglib usage detected)
+
+    // MySQL driver
+    runtimeOnly 'mysql:mysql-connector-java'
+
+    // Embedded Tomcat (for development)
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    // If deploying to external Tomcat as WAR, comment above and use:
+    // providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'com.h2database:h2'
+
+    // Cloudinary for image uploads (core + http client integration)
+    implementation 'com.cloudinary:cloudinary-core:1.39.0'
+    implementation 'com.cloudinary:cloudinary-http44:1.39.0'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

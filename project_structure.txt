@@ -1,0 +1,77 @@
+SchoolLibrarySoftware/
+├── build.gradle
+├── gradlew
+├── gradlew.bat
+├── HELP.md
+├── JSP_Files_Mapping.md
+├── settings.gradle
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── example/
+│   │   │           └── SchoolLibrarySoftware/
+│   │   │               ├── config/
+│   │   │               │   ├── SecurityConfig.java
+│   │   │               │   ├── TestDataConfig.java
+│   │   │               │   └── WebConfig.java
+│   │   │               ├── controller/
+│   │   │               │   ├── AdminUtilsController.java
+│   │   │               │   ├── AuthController.java
+│   │   │               │   ├── BookController.java
+│   │   │               │   ├── BookReturnApiController.java
+│   │   │               │   ├── BorrowingController.java
+│   │   │               │   ├── BorrowingWebController.java
+│   │   │               │   ├── UserController.java
+│   │   │               │   └── ViewController.java
+│   │   │               ├── entity/
+│   │   │               │   ├── Book.java
+│   │   │               │   ├── Borrowed_Books.java
+│   │   │               │   └── User.java
+│   │   │               ├── repo/
+│   │   │               │   ├── BookRepository.java
+│   │   │               │   ├── BorrowedBooksRepository.java
+│   │   │               │   └── UserRepository.java
+│   │   │               ├── services/
+│   │   │               │   ├── LibraryServices.java
+│   │   │               │   └── TestDataInitializer.java
+│   │   │               ├── utils/
+│   │   │               ├── SchoolLibrarySoftwareApplication.java
+│   │   │               └── ServletInitializer.java
+│   │   ├── resources/
+│   │   │   ├── application.properties
+│   │   │   ├── static/
+│   │   │   └── templates/
+│   │   └── webapp/
+│   │       ├── css/
+│   │       │   └── style.css
+│   │       ├── static/
+│   │       │   ├── css/
+│   │       │   └── js/
+│   │       ├── templates/
+│   │       └── WEB-INF/
+│   │           ├── css/
+│   │           │   └── style.css
+│   │           ├── jsp/
+│   │           │   ├── add-book.jsp
+│   │           │   ├── add-user.jsp
+│   │           │   ├── books.jsp
+│   │           │   ├── borrow-book.jsp
+│   │           │   ├── borrowed-books.jsp
+│   │           │   ├── index.jsp
+│   │           │   ├── login.jsp
+│   │           │   ├── registration.jsp
+│   │           │   ├── reports.jsp
+│   │           │   ├── return-book.jsp
+│   │           │   └── users.jsp
+│   │           └── web.xml
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── example/
+│                   └── SchoolLibrarySoftware/
+│                       └── SchoolLibrarySoftwareApplicationTests.java
+└── gradle/
+    └── wrapper/
+        ├── gradle-wrapper.jar
+        └── gradle-wrapper.properties
