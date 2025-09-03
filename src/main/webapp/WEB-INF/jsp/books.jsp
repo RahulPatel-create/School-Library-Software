@@ -88,7 +88,7 @@
                                     </td>
                                     <td>${book.name}</td>
                                     <td>${book.author}</td>
-                                    <td>${book.price} $</td>
+                                    <td>₹ ${book.price}</td>
                                     <td><span class="badge badge-${statusClass}">${statusLabel}</span></td>
                                     <td>${book.borrowedForDays}</td>
                                     <td>
@@ -214,7 +214,7 @@
                     '<td>' + (book.coverUrl ? '<img src="' + escapeHtml(book.coverUrl) + '" style="height:50px;width:auto;" />' : '<span style="font-size:.75rem;color:#666;">No Image</span>') + '</td>' +
                     '<td>' + escapeHtml(book.name || '-') + '</td>' +
                     '<td>' + escapeHtml(book.author || '-') + '</td>' +
-                    '<td>' + escapeHtml(book.price || '0') + ' $</td>' +
+                    '<td>₹ ' + escapeHtml(book.price || '0') + '</td>' +
                     '<td>' + statusBadgeHtml(book.status) + '</td>' +
                     '<td>' + escapeHtml(book.borrowedForDays || '0') + '</td>' +
                     '<td>' + actionsHtml + '</td>';
@@ -400,7 +400,7 @@
                             coverUrl: coverUrl,
                             name: row.cells[2].textContent.trim(),
                             author: row.cells[3].textContent.trim(),
-                            price: row.cells[4].textContent.replace(' $', '').trim(),
+                            price: row.cells[4].textContent.replace('₹', '').trim(),
                             status: status,
                             borrowedForDays: row.cells[6].textContent.trim()
                         });

@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="price"><i class="fas fa-dollar-sign"></i> Price</label>
+                    <label for="price">Price (₹)</label>
                     <input type="number" id="price" name="price" class="form-control" required 
                            min="0" step="0.01" placeholder="Enter book price">
                 </div>

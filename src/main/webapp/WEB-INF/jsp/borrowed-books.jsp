@@ -11,7 +11,7 @@
         }
         try {
             java.text.SimpleDateFormat inputFormat = new java.text.SimpleDateFormat("yyyy-MM-dd");
-            java.text.SimpleDateFormat outputFormat = new java.text.SimpleDateFormat("MM/dd/yyyy");
+            java.text.SimpleDateFormat outputFormat = new java.text.SimpleDateFormat("dd/MM/yyyy");
             java.util.Date date = inputFormat.parse(dateStr);
             return outputFormat.format(date);
         } catch (Exception e) {
@@ -425,7 +425,7 @@
     <script>
         // Provide context and role flag to JS
         const contextPath='${pageContext.request.contextPath}';
-        const isStaffView = ${isStaffView};
+        const staffViewFlag = "${isStaffView}";
     </script>
     <script src="${pageContext.request.contextPath}/js/borrowed-books-fix.js"></script>
 </body>

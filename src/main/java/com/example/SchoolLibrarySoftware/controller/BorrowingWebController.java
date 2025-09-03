@@ -49,7 +49,7 @@ public class BorrowingWebController {
             // Staff/Admin: all records
             borrowedBooks = libraryServices.getAllBorrowedBooks();
         }
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         borrowedBooks.forEach(record -> record.formatDates(formatter));
         model.addAttribute("borrowedBooks", borrowedBooks);
         model.addAttribute("activeBooks", borrowedBooks.stream().filter(Borrowed_Books::isActive).collect(Collectors.toList()));

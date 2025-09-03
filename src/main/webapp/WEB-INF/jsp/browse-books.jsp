@@ -43,7 +43,7 @@
           <div class="status ${statusLower}">${book.status}</div>
           <h3 style="margin-top:0;">${book.name}</h3>
           <p style="flex:1; margin:.25rem 0 .5rem 0; font-size:.9rem; color:#555;">by ${book.author}</p>
-          <div style="font-size:.8rem; color:#666;">Price: $${book.price}</div>
+          <div style="font-size:.8rem; color:#666;">Price: ₹${book.price}</div>
           <div style="font-size:.8rem; color:#666;">Borrowed For: ${book.borrowedForDays} days</div>
           <c:if test="${statusLower == 'available'}">
             <div style="margin-top:.75rem;">
